@@ -134,16 +134,4 @@
       document.getElementById('cartCount').textContent=cart.length;
       const items=document.getElementById('cartItems');
       if(!cart.length){items.innerHTML='<div class="empty">Your cart is empty.<br>Choose a hosting plan to get started.</div>';}
-      else{items.innerHTML=cart.map(item=>`<div class="cart-item"><div><strong>${item.name}</strong><small>${item.price}${item.usd?' · '+item.usd+'/mo':' · Custom quote'}</small></div><button class="remove" onclick="removeItem(${item.id})">Remove</button></div>`).join('');}
-      document.getElementById('cartTotal').textContent=cart.length;
-    }
-    function removeItem(id){cart=cart.filter(item=>item.id!==id);updateCart();}
-    function openCart(){updateCart();document.getElementById('overlay').classList.add('open');document.getElementById('drawer').classList.add('open');document.getElementById('drawer').setAttribute('aria-hidden','false');}
-    function closeCart(){document.getElementById('overlay').classList.remove('open');document.getElementById('drawer').classList.remove('open');document.getElementById('drawer').setAttribute('aria-hidden','true');}
-    function checkout(){if(!cart.length){showToast('Your cart is empty.');return;}window.open(DISCORD_INVITE,'_blank','noopener,noreferrer');}
-    let toastTimer;function showToast(message='Added to cart — opening Discord…'){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
-    document.getElementById('year').textContent=new Date().getFullYear();
-    renderPlans();updateCart();
-  </script>
-</body>
-</html>
+      else{items.innerHTML=cart.map(item=>`<div class="cart-item"><div><strong>${item.name}</strong><small>${item.price}${item.usd?' · '+item.usd+'/mo':' · Custom quote'}</small></div><button class="remove" onclick="removeItem(${item.id})">Remove</button></di
